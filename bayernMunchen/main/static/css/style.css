@@ -1,0 +1,323 @@
+/* ===== ОБЩИЕ НАСТРОЙКИ ===== */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* ===== ФОНЫ ДЛЯ РАЗНЫХ СТРАНИЦ ===== */
+.home-background {
+    background: url("/static/img/allianz_arena.jpg") no-repeat center center fixed;
+    background-size: cover;
+}
+
+.players-background {
+    background: url("/static/img/training.jpg") no-repeat center center fixed;
+    background-size: cover;
+}
+
+
+.history-background {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                url("/static/img/history_bg.jpg") no-repeat center center fixed;
+    background-size: cover;
+}
+
+
+.trophies-background {
+    background: url("../img/trophies_bg.jpg") no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* ===== ХЕДЕР ===== */
+header {
+    background: rgba(0, 0, 0, 0.75);
+    padding: 15px 0;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(6px);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2rem;
+    text-shadow: 2px 2px 5px black;
+}
+
+nav {
+    margin-top: 10px;
+}
+
+nav a {
+    color: #fff;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s, transform 0.2s;
+}
+
+nav a:hover {
+    color: #ff0000;
+    transform: scale(1.1);
+}
+
+/* ===== ГЛАВНЫЙ БЛОК (ГЕРОЙ) ===== */
+.hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1;
+}
+
+.hero .content {
+    position: relative;
+    z-index: 2;
+    color: white;
+    text-shadow: 2px 2px 8px black;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+.hero .content h2 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.hero .content p {
+    font-size: 1.2rem;
+}
+
+/* ===== РАЗДЕЛ ЛЕГЕНД ===== */
+.legends {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 50px 5%;
+    text-align: center;
+}
+
+.legends h2 {
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+    color: #fff;
+    text-shadow: 2px 2px 5px black;
+}
+
+/* ===== СЕТКА С ИГРОКАМИ ===== */
+.legend-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    justify-items: center;
+}
+
+.legend {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 15px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.legend:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+}
+
+.legend img {
+    width: 200px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.legend p {
+    margin-top: 10px;
+    font-size: 1.1rem;
+    color: #fff;
+    text-shadow: 1px 1px 4px black;
+}
+
+/* ===== ФУТЕР ===== */
+footer {
+    background: rgba(0, 0, 0, 0.75);
+    padding: 15px 0;
+    color: #ccc;
+    text-align: center;
+}
+
+/* ===== АНИМАЦИЯ ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== СТРАНИЦА ИГРОКОВ ===== */
+.players-section {
+    background: rgba(0, 0, 0, 0.7);
+    margin: 60px auto;
+    padding: 50px 30px;
+    border-radius: 15px;
+    max-width: 1100px;
+    text-align: center;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.8);
+}
+
+.players-section h2 {
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+    color: #ff0000;
+    text-shadow: 2px 2px 5px black;
+}
+
+.players-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 35px;
+    justify-items: center;
+}
+
+.player-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 15px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    width: 180px;
+}
+
+.player-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+}
+
+.player-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 0 10px black;
+}
+
+.player-card p {
+    margin-top: 10px;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-shadow: 1px 1px 4px black;
+}
+
+/* ===== СТРАНИЦА ИСТОРИИ ===== */
+.overlay-content {
+    background: rgba(0, 0, 0, 0.75);
+    margin: 60px auto;
+    padding: 50px 40px;
+    border-radius: 15px;
+    max-width: 900px;
+    text-align: left;
+    color: #f2f2f2;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.8);
+}
+
+.overlay-content h2 {
+    text-align: center;
+    color: #ff0000;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 5px black;
+}
+
+.overlay-content h3 {
+    color: #fff;
+    margin-top: 30px;
+    font-size: 1.4rem;
+    text-shadow: 1px 1px 4px black;
+}
+
+.overlay-content p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-top: 10px;
+}
+
+.club-motto {
+    text-align: center;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: #ffcccc;
+    margin-top: 40px;
+    text-shadow: 1px 1px 4px black;
+}
+
+/* ===== ИСПРАВЛЕНИЕ ФОНА ДЛЯ ИСТОРИИ ===== */
+.history-background {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                url("/static/main/img/history_bg.jpg") no-repeat center center fixed !important;
+    background-size: cover !important;
+    background-attachment: fixed !important;
+}
+
+.player-detail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 50px 20px;
+    color: white;
+}
+
+.player-detail-card {
+    display: flex;
+    background: rgba(0,0,0,0.7);
+    border-radius: 15px;
+    padding: 30px;
+    gap: 30px;
+    max-width: 800px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.6);
+}
+
+.player-detail-card img {
+    width: 250px;
+    height: 250px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.player-detail-card .info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.player-detail-card h2 {
+    color: #ff0000;
+    margin-bottom: 15px;
+}
+
+.back-link {
+    margin-top: 30px;
+    color: #ffcccc;
+    text-decoration: none;
+    font-size: 1.1rem;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}

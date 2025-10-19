@@ -1,0 +1,115 @@
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block title %}{{ player.name }}{% endblock %}
+
+{% block content %}
+<div class="player-detail-page">
+    <h1>{{ player.name }}{% if player.number %} #{{ player.number }}{% endif %}</h1>
+
+    <div class="player-detail-card">
+        {% if player.photo %}
+            <img src="{{ player.photo.url }}" alt="{{ player.name }}">
+        {% else %}
+            <img src="{% static 'img/default_player.png' %}" alt="{{ player.name }}">
+        {% endif %}
+
+        <div class="info">
+            <ul>
+                {% if player.position %}<li><strong>Позиция:</strong> {{ player.position }}</li>{% endif %}
+                {% if player.nationality %}<li><strong>Гражданство:</strong> {{ player.nationality }}</li>{% endif %}
+                <li><strong>В составе:</strong> {{ player.active|yesno:"Да,Нет" }}</li>
+            </ul>
+
+            {% if player.description %}
+                <h3>Описание</h3>
+                <p>{{ player.description }}</p>
+            {% endif %}
+
+            {% if player.achievements %}
+                <h3>Достижения</h3>
+                <ul>
+                    {% for achievement in player.achievements|linebreaksbr %}
+                        <li>{{ achievement }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+    </div>
+
+    <a href="{% url 'players' %}" class="back-link">← Назад к списку игроков</a>
+</div>
+
+<style>
+.player-detail-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 50px 20px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    max-width: 900px;
+    margin: 30px auto;
+    box-shadow: 0 0 25px rgba(0,0,0,0.3);
+    color: #000; /* текст черный */
+    text-align: center;
+}
+
+.player-detail-page h1 {
+    margin-bottom: 30px;
+    color: #ff0000;
+}
+
+.player-detail-card {
+    display: flex;
+    flex-direction: column; /* фото и инфо по вертикали */
+    align-items: center;
+    gap: 20px;
+    background: #f9f9f9;
+    border-radius: 15px;
+    padding: 30px;
+    max-width: 600px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+.player-detail-card img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+.player-detail-card .info ul {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+}
+
+.player-detail-card .info ul li {
+    margin: 5px 0;
+    font-size: 1.1rem;
+}
+
+.player-detail-card .info h3 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.player-detail-card .info p {
+    line-height: 1.5;
+}
+
+.back-link {
+    margin-top: 30px;
+    color: #ff0000;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+</style>
+{% endblock %}

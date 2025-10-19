@@ -1,0 +1,87 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Игроки Bayern München{% endblock %}
+
+{% block body_class %}players-background{% endblock %}
+
+{% block content %}
+<h1 style="text-align:center; margin-bottom:30px; color:#ff0000; text-shadow: 2px 2px 5px black;">Игроки Bayern München</h1>
+
+<div class="players-container">
+    {% for player in players %}
+        <a href="{% url 'player_detail' player.id %}" class="player-card">
+            {% if player.photo %}
+                <img src="{{ player.photo.url }}" alt="{{ player.name }}">
+            {% else %}
+                <img src="{% static 'img/default_player.png' %}" alt="{{ player.name }}">
+            {% endif %}
+            <p class="player-name">{{ player.name }}{% if player.number %} #{{ player.number }}{% endif %}</p>
+            {% if player.position %}
+                <p class="player-position">{{ player.position }}</p>
+            {% endif %}
+        </a>
+    {% empty %}
+        <p style="text-align:center; color:#fff;">Игроки ещё не добавлены.</p>
+    {% endfor %}
+</div>
+
+<style>
+/* ===== ФОН СТРАНИЦЫ ===== */
+.players-background {
+    background: url("{% static 'img/training.jpg' %}") no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+}
+
+/* ===== КОНТЕЙНЕР КАРТОЧЕК ===== */
+.players-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+    padding: 30px 10px;
+}
+
+/* ===== КАРТОЧКИ ИГРОКОВ ===== */
+.player-card {
+    display: block;
+    width: 180px;
+    text-align: center;
+    text-decoration: none;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.6); /* полупрозрачный фон */
+    border-radius: 15px;
+    padding: 10px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.player-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255,0,0,0.6);
+}
+
+/* ===== ИЗОБРАЖЕНИЕ ИГРОКА ===== */
+.player-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+/* ===== ИМЯ И ПОЗИЦИЯ ИГРОКА ===== */
+.player-name {
+    font-weight: bold;
+    margin: 5px 0;
+    font-size: 1.1rem;
+    text-shadow: 1px 1px 3px black;
+}
+
+.player-position {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #ddd;
+    text-shadow: 1px 1px 3px black;
+}
+</style>
+{% endblock %}

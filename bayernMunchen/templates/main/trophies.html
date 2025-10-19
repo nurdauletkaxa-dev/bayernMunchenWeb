@@ -1,0 +1,194 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Трофеи | Bayern München</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: url("{% static 'img/trophies_bg.jpg' %}") no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.75);
+            padding: 15px 0;
+            text-align: center;
+            backdrop-filter: blur(6px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+            text-shadow: 2px 2px 5px black;
+        }
+
+        nav {
+            margin-top: 10px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ff0000;
+        }
+
+        main {
+            background: rgba(0, 0, 0, 0.75);
+            margin: 60px auto;
+            padding: 40px;
+            max-width: 1000px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px black;
+        }
+
+        main h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #ff0000;
+            text-shadow: 2px 2px 8px black;
+        }
+
+        .trophy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            justify-items: center;
+        }
+
+        .trophy {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 15px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .trophy:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+        }
+
+        .trophy img {
+            width: 120px;
+            height: 140px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+
+        .trophy h3 {
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .trophy p {
+            color: #ddd;
+            font-size: 0.95rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            width: 100%;
+        }
+
+        @media (max-width: 600px) {
+            main {
+                width: 90%;
+                padding: 20px;
+            }
+
+            .trophy img {
+                width: 100px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>FC Bayern München</h1>
+        <nav>
+            <a href="/">Главная</a>
+            <a href="/players/">Игроки</a>
+            <a href="/history/">История</a>
+            <a href="/trophies/">Трофеи</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Главные трофеи клуба</h2>
+
+        <div class="trophy-grid">
+            <div class="trophy">
+                <img src="{% static 'img/trophy_bundesliga.png' %}" alt="Бундеслига">
+                <h3>Бундеслига</h3>
+                <p>33 победы (рекорд Германии)</p>
+                <p>Последняя: 2023</p>
+            </div>
+
+            <div class="trophy">
+                <img src="{% static 'img/trophy_dfb_pokal.png' %}" alt="Кубок Германии">
+                <h3>Кубок Германии (DFB-Pokal)</h3>
+                <p>20 побед</p>
+                <p>Последняя: 2020</p>
+            </div>
+
+            <div class="trophy">
+                <img src="{% static 'img/trophy_champions.png' %}" alt="Лига чемпионов">
+                <h3>Лига чемпионов УЕФА</h3>
+                <p>6 побед</p>
+                <p>1974, 1975, 1976, 2001, 2013, 2020</p>
+            </div>
+
+            <div class="trophy">
+                <img src="{% static 'img/trophy_supercup.png' %}" alt="Суперкубок УЕФА">
+                <h3>Суперкубок УЕФА</h3>
+                <p>2 победы</p>
+                <p>2013, 2020</p>
+            </div>
+
+            <div class="trophy">
+                <img src="{% static 'img/trophy_worldcup.png' %}" alt="Клубный чемпионат мира">
+                <h3>Клубный чемпионат мира</h3>
+                <p>2 победы</p>
+                <p>2013, 2020</p>
+            </div>
+
+            <div class="trophy">
+                <img src="{% static 'img/trophy_supercup_de.png' %}" alt="Суперкубок Германии">
+                <h3>Суперкубок Германии</h3>
+                <p>10 побед</p>
+                <p>Последняя: 2023</p>
+            </div>
+        </div>
+
+        <hr style="margin: 40px 0; border: 1px solid rgba(255,255,255,0.2);">
+
+        <div style="text-align:center; font-size:1.1rem;">
+            <p>Всего официальных трофеев: <b>73</b></p>
+            <p>FC Bayern München — самый титулованный клуб Германии и один из величайших в истории футбола.</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2025 Bayern München Fan Project</p>
+    </footer>
+</body>
+</html>

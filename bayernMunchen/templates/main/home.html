@@ -1,0 +1,43 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Главная | Bayern München{% endblock %}
+{% block body_class %}home-background{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <div class="overlay"></div>
+    <div class="content">
+        <h2>⚽ MIA SAN MIA ⚽</h2>
+        <p>Добро пожаловать на фан-сайт великого клуба Bayern München</p>
+    </div>
+</div>
+
+<section class="legends">
+    <h2>Легенды клуба</h2>
+    <div class="legend-grid">
+        <!-- 🔴 Статичные легенды -->
+        <div class="legend"><img src="{% static 'img/lahm.jpg' %}" alt=""><p>Филипп Лам</p></div>
+        <div class="legend"><img src="{% static 'img/robben.jpg' %}" alt=""><p>Арьен Роббен</p></div>
+        <div class="legend"><img src="{% static 'img/ribery.jpg' %}" alt=""><p>Франк Рибери</p></div>
+        <div class="legend"><img src="{% static 'img/neuer.jpg' %}" alt=""><p>Мануэль Нойер</p></div>
+        <div class="legend"><img src="{% static 'img/schweinsteiger.jpg' %}" alt=""><p>Бастиан Швайнштайгер</p></div>
+        <div class="legend"><img src="{% static 'img/muller.jpg' %}" alt=""><p>Томас Мюллер</p></div>
+        <div class="legend"><img src="{% static 'img/lewandowski.jpg' %}" alt=""><p>Роберт Левандовски</p></div>
+        <div class="legend"><img src="{% static 'img/gerd_muller.jpg' %}" alt=""><p>Герд Мюллер</p></div>
+        <div class="legend"><img src="{% static 'img/beckenbauer.jpg' %}" alt=""><p>Франц Беккенбауэр</p></div>
+
+        <!-- ⚪ Динамические легенды -->
+        {% for legend in legends %}
+            <div class="legend">
+                {% if legend.photo %}
+                    <img src="{{ legend.photo.url }}" alt="{{ legend.name }}">
+                {% else %}
+                    <img src="{% static 'img/no-photo.png' %}" alt="Нет фото">
+                {% endif %}
+                <p>{{ legend.name }}</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
